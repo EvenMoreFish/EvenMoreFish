@@ -20,7 +20,6 @@ description = "A fishing extension bringing an exciting new experience to fishin
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
-        vendor.set(JvmVendorSpec.ADOPTIUM)
     }
 }
 
