@@ -425,7 +425,7 @@ public class BaitHandler extends ConfigBase implements IBait, Sortable {
             EvenMoreFish.getInstance().getMetricsManager().incrementBaitsUsed(1);
         } catch (MaxBaitReachedException | MaxBaitsReachedException e) {
             logger.log(Level.WARNING, e.getMessage());
-            player.sendMessage(e.getConfigMessage().getMessage().getComponentMessage(player));
+            player.sendMessage(e.getConfigMessage().getMessage().getMessage(player));
         } catch (NullPointerException exception) {
             logger.log(Level.SEVERE, exception.getMessage(), exception);
         }

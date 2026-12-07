@@ -65,13 +65,13 @@ public interface EMFCommand {
 
         EMFMessage listMessage = ConfigMessage.ADMIN_LIST_ADDONS.getMessage();
         listMessage.setVariable("{addon-type}", RewardType.class.getSimpleName());
-        builder.append(listMessage.getComponentMessage());
+        builder.append(listMessage.getMessage());
 
         EMFRegistry.REWARD_TYPE.getRegistry().forEach((string, rewardType) -> {
             Component show = EMFSingleMessage.fromStringList(List.of(
                 "Author: " + rewardType.getAuthor(),
                 "Plugin: " + rewardType.getPlugin().getName()
-            )).getComponentMessage();
+            )).getMessage();
 
             TextComponent.Builder typeBuilder = buildTypeDisplay(rewardType.getIdentifier());
             typeBuilder.hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, show));
@@ -85,13 +85,13 @@ public interface EMFCommand {
 
         EMFMessage listMessage = ConfigMessage.ADMIN_LIST_ADDONS.getMessage();
         listMessage.setVariable("{addon-type}", RequirementType.class.getSimpleName());
-        builder.append(listMessage.getComponentMessage());
+        builder.append(listMessage.getMessage());
 
         EMFRegistry.REQUIREMENT_TYPE.getRegistry().forEach((string, requirementType) -> {
             Component show = EMFSingleMessage.fromStringList(List.of(
                 "Author: " + requirementType.getAuthor(),
                 "Plugin: " + requirementType.getPlugin().getName()
-            )).getComponentMessage();
+            )).getMessage();
 
             TextComponent.Builder typeBuilder = buildTypeDisplay(requirementType.getIdentifier());
             typeBuilder.hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, show));
@@ -105,12 +105,12 @@ public interface EMFCommand {
 
         EMFMessage listMessage = ConfigMessage.ADMIN_LIST_ADDONS.getMessage();
         listMessage.setVariable("{addon-type}", ItemAddon.class.getSimpleName());
-        builder.append(listMessage.getComponentMessage());
+        builder.append(listMessage.getMessage());
 
         EMFRegistry.ITEM_ADDON.getRegistry().forEach((string, itemAddon) -> {
             Component show = EMFSingleMessage.fromString(
                 "Author: " + itemAddon.getAuthor()
-            ).getComponentMessage();
+            ).getMessage();
 
             TextComponent.Builder typeBuilder = buildTypeDisplay(itemAddon.getIdentifier());
             typeBuilder.hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, show));
@@ -124,13 +124,13 @@ public interface EMFCommand {
 
         EMFMessage listMessage = ConfigMessage.ADMIN_LIST_ADDONS.getMessage();
         listMessage.setVariable("{addon-type}", CompetitionType.class.getSimpleName());
-        builder.append(listMessage.getComponentMessage());
+        builder.append(listMessage.getMessage());
 
         CompetitionTypeRegistry.getInstance().getRegistry().forEach((string, competitionType) -> {
             Component show = EMFSingleMessage.fromStringList(List.of(
                 "Author: " + competitionType.getAuthor(),
                 "Plugin: " + competitionType.getPlugin().getName()
-            )).getComponentMessage();
+            )).getMessage();
 
             TextComponent.Builder typeBuilder = buildTypeDisplay(competitionType.getKey());
             typeBuilder.hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, show));

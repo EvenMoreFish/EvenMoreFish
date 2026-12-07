@@ -14,7 +14,7 @@ import dev.dejvokep.boostedyaml.block.implementation.Section;
 import dev.dejvokep.boostedyaml.route.Route;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.Message;
 
 import java.io.File;
 import java.util.HashMap;
@@ -50,7 +50,7 @@ public class GuiConversions {
         file.delete();
 
         Logging.info(
-            ComponentMessage.componentMessage("<yellow>Your gui configs have been automatically converted to the new format.").get()
+            Message.message("<yellow>Your gui configs have been automatically converted to the new format.").get()
         );
     }
 

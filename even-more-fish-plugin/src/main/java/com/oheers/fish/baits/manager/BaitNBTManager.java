@@ -406,12 +406,12 @@ public class BaitNBTManager {
                 }
 
                 baitFormat.setBait(getBaitFormatted(parts[0]));
-                list.add(baitFormat.getComponentMessage());
+                list.add(baitFormat.getMessage());
             }
 
             if (MainConfig.getInstance().getBaitShowUnusedSlots()) {
                 for (int i = baitRodNbt.length; i < MainConfig.getInstance().getBaitsPerRod(); i++) {
-                    list.add(ConfigMessage.BAIT_UNUSED_SLOT.getMessage().getComponentMessage());
+                    list.add(ConfigMessage.BAIT_UNUSED_SLOT.getMessage().getMessage());
                 }
             }
 
@@ -424,7 +424,7 @@ public class BaitNBTManager {
 
         // Add the lore with the line identifier added to the start of each line
         lore.addAll(
-            format.getComponentListMessage().stream()
+            format.getListMessage().stream()
                 .map(component -> Component.text(LINE_IDENTIFIER).append(component))
                 .toList()
         );

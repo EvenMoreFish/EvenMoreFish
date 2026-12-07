@@ -151,9 +151,9 @@ public class FishJournalGui extends EMFConfigGui {
             ItemFactory factory = ItemFactory.itemFactory(section, "fish-item");
             EMFSingleMessage display = prepareDisplay(factory, fish);
             if (display != null) {
-                meta.displayName(display.getComponentMessage(player));
+                meta.displayName(display.getMessage(player));
             }
-            meta.lore(prepareLore(factory, fish).getComponentListMessage(player));
+            meta.lore(prepareLore(factory, fish).getListMessage(player));
         });
 
         return item;
@@ -286,7 +286,7 @@ public class FishJournalGui extends EMFConfigGui {
                 if (configuredDisplay != null) {
                     EMFSingleMessage display = EMFSingleMessage.of(configuredDisplay);
                     display.setRarity(rarity.getDisplayName());
-                    meta.displayName(display.getComponentMessage(player));
+                    meta.displayName(display.getMessage(player));
                 }
                 meta.lore(configuredMeta.lore());
                 if (configuredMeta.hasCustomModelData()) {

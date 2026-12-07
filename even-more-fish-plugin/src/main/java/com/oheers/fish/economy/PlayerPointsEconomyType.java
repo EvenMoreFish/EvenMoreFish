@@ -93,7 +93,7 @@ public class PlayerPointsEconomyType implements EconomyType {
         }
         EMFSingleMessage message = EMFSingleMessage.fromString(display);
         message.setVariable("{amount}", worth);
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

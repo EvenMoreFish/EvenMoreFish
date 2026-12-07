@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 @SuppressWarnings("UnstableApiUsage")
 public class RarityArgument implements CustomArgumentType.Converted<IRarity, String> {
     private static final SimpleCommandExceptionType UNKNOWN_RARITY = new SimpleCommandExceptionType(
-            MessageComponentSerializer.message().serialize(ConfigMessage.RARITY_INVALID.getMessage().getComponentMessage())
+            MessageComponentSerializer.message().serialize(ConfigMessage.RARITY_INVALID.getMessage().getMessage())
     );
 
     @Override

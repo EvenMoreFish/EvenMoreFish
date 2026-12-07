@@ -18,8 +18,8 @@ import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jspecify.annotations.NonNull;
-import uk.firedev.daisylib.messages.message.ComponentListMessage;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.ListMessage;
+import uk.firedev.daisylib.messages.message.Message;
 
 import java.time.Duration;
 import java.util.List;
@@ -99,7 +99,7 @@ public class BaitsGui extends EMFConfigGui {
         if (loreFormat.isEmpty()) {
             return;
         }
-        ComponentListMessage purchaseLore = ComponentMessage.componentMessage(loreFormat)
+        ListMessage purchaseLore = Message.message(loreFormat)
             .replace("{quantity}", bait.getPurchaseQuantity())
             .replace("{price}", economy.getWorthFormat(bait.getPurchasePrice(), false))
             .replace("{bait}", bait.getDisplayName());

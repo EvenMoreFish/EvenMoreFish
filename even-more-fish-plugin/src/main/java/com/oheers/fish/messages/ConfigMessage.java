@@ -6,13 +6,13 @@ import com.oheers.fish.messages.abstracted.EMFMessage;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.TextReplacementConfig;
 import org.jspecify.annotations.NonNull;
-import uk.firedev.daisylib.messages.message.ComponentListMessage;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
-import uk.firedev.daisylib.messages.message.ComponentSingleMessage;
+import uk.firedev.daisylib.messages.message.ListMessage;
+import uk.firedev.daisylib.messages.message.Message;
+import uk.firedev.daisylib.messages.message.SingleMessage;
 
 import java.util.regex.Pattern;
 
-import static uk.firedev.daisylib.messages.message.ComponentMessage.componentMessage;
+import static uk.firedev.daisylib.messages.message.Message.message;
 
 /**
  * Represents a message inside the messages.yml file.
@@ -239,21 +239,21 @@ public enum ConfigMessage {
 
     public EMFMessage getMessage() {
         MessageConfig config = MessageConfig.getInstance();
-        ComponentMessage<?, ?> message = componentMessage(
+        Message<?, ?> message = message(
             config.getMessageLoader(),
             getId()
         );
         if (message == null) {
             Logging.warn("No valid value in messages.yml for: " + id + ". Using the default value.");
-            message = componentMessage(
+            message = message(
                 config.getDefaultMessageLoader(),
                 getId()
             );
         }
 
-        if (message instanceof ComponentListMessage listMessage) {
+        if (message instanceof ListMessage listMessage) {
             return processList(listMessage);
-        } else if (message instanceof ComponentSingleMessage singleMessage) {
+        } else if (message instanceof SingleMessage singleMessage) {
             return processSingle(singleMessage);
         } else {
             Logging.warn("Unknown message type for " + getId() + ". Returning an empty message.");
@@ -265,7 +265,7 @@ public enum ConfigMessage {
         getMessage().send(target);
     }
 
-    private EMFListMessage processList(ComponentListMessage list) {
+    private EMFListMessage processList(ListMessage list) {
         list = list.editAllLines(line -> {
             // If silent, return null to remove the line.
             if (line.contains(SILENT)) {
@@ -282,7 +282,7 @@ public enum ConfigMessage {
         return EMFListMessage.ofUnderlying(list);
     }
 
-    private EMFSingleMessage processSingle(ComponentSingleMessage single) {
+    private EMFSingleMessage processSingle(SingleMessage single) {
         // If silent, return an empty message.
         if (single.contains(SILENT)) {
             return EMFSingleMessage.empty();

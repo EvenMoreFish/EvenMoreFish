@@ -8,7 +8,7 @@ import com.oheers.fish.config.MessageConfig;
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
 import org.jspecify.annotations.NonNull;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.Message;
 
 import java.io.File;
 
@@ -50,7 +50,7 @@ public class BaitConversions {
         file.delete();
 
         Logging.info(
-            ComponentMessage.componentMessage("<yellow>Your bait configs have been automatically converted to the new format.").get()
+            Message.message("<yellow>Your bait configs have been automatically converted to the new format.").get()
         );
     }
 

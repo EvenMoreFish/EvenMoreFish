@@ -7,9 +7,9 @@ import net.kyori.adventure.text.JoinConfiguration;
 import org.bukkit.OfflinePlayer;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import uk.firedev.daisylib.messages.message.ComponentListMessage;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
-import uk.firedev.daisylib.messages.message.ComponentSingleMessage;
+import uk.firedev.daisylib.messages.message.ListMessage;
+import uk.firedev.daisylib.messages.message.Message;
+import uk.firedev.daisylib.messages.message.SingleMessage;
 
 import java.util.List;
 import java.util.Map;
@@ -17,9 +17,9 @@ import java.util.Optional;
 
 public class EMFListMessage extends EMFMessage {
 
-    private ComponentListMessage underlying;
+    private ListMessage underlying;
 
-    private EMFListMessage(@NonNull ComponentListMessage message) {
+    private EMFListMessage(@NonNull ListMessage message) {
         super();
         this.underlying = message;
     }
@@ -32,15 +32,15 @@ public class EMFListMessage extends EMFMessage {
     }
 
     @Override
-    public @NonNull ComponentListMessage getUnderlying() {
+    public @NonNull ListMessage getUnderlying() {
         return underlying;
     }
 
     @Override
-    public void setUnderlying(@NonNull ComponentMessage<?, ?> message) {
-        if (message instanceof ComponentSingleMessage singleMessage) {
+    public void setUnderlying(@NonNull Message<?, ?> message) {
+        if (message instanceof SingleMessage singleMessage) {
             this.underlying = singleMessage.toListMessage();
-        } else if (message instanceof ComponentListMessage listMessage) {
+        } else if (message instanceof ListMessage listMessage) {
             this.underlying = listMessage;
         } else {
             // Should never happen.
@@ -49,8 +49,8 @@ public class EMFListMessage extends EMFMessage {
     }
 
     @Override
-    public ComponentListMessage processPlaceholders(@Nullable OfflinePlayer player) {
-        ComponentListMessage message = underlying;
+    public ListMessage processPlaceholders(@Nullable OfflinePlayer player) {
+        ListMessage message = underlying;
         OfflinePlayer relevant = Optional.ofNullable(player).orElse(relevantPlayer);
         if (relevant != null) {
             String name = FishUtils.getPlayerNameOrDefault(relevant, "N/A");
@@ -63,35 +63,35 @@ public class EMFListMessage extends EMFMessage {
 
     public static EMFListMessage empty() {
         return new EMFListMessage(
-            ComponentMessage.componentMessage(List.of())
+            Message.message(List.of())
         );
     }
 
-    public static EMFListMessage ofUnderlying(@NonNull ComponentListMessage underlying) {
+    public static EMFListMessage ofUnderlying(@NonNull ListMessage underlying) {
         return new EMFListMessage(underlying);
     }
 
     public static EMFListMessage of(@NonNull Component component) {
         return new EMFListMessage(
-            ComponentMessage.componentMessage(List.of(component))
+            Message.message(List.of(component))
         );
     }
 
     public static EMFListMessage ofList(@NonNull List<Component> components) {
         return new EMFListMessage(
-            ComponentMessage.componentMessage(components)
+            Message.message(components)
         );
     }
 
     public static EMFListMessage fromString(@NonNull String string) {
         return new EMFListMessage(
-            ComponentMessage.componentMessage(List.of(string))
+            Message.message(List.of(string))
         );
     }
 
     public static EMFListMessage fromStringList(@NonNull List<String> strings) {
         return new EMFListMessage(
-            ComponentMessage.componentMessage(strings)
+            Message.message(strings)
         );
     }
 
@@ -105,12 +105,12 @@ public class EMFListMessage extends EMFMessage {
     }
 
     @Override
-    public @NonNull Component getComponentMessage(@Nullable OfflinePlayer player) {
-        return Component.join(JoinConfiguration.newlines(), getComponentListMessage(player));
+    public @NonNull Component getMessage(@Nullable OfflinePlayer player) {
+        return Component.join(JoinConfiguration.newlines(), getListMessage(player));
     }
 
     @Override
-    public @NonNull List<Component> getComponentListMessage(@Nullable OfflinePlayer player) {
+    public @NonNull List<Component> getListMessage(@Nullable OfflinePlayer player) {
         return processPlaceholders(player).get();
     }
 

@@ -71,7 +71,7 @@ public class BaitItemFactory {
         lore.setVariableWithListInsertion("{lore}", original == null ? EMFListMessage.empty() : original);
         lore.setVariable("{bait_theme}", Component.empty());
 
-        return lore.getComponentListMessage();
+        return lore.getListMessage();
     }
 
     private EMFListMessage getBaseLoreTemplate() {
@@ -81,8 +81,8 @@ public class BaitItemFactory {
     private @NonNull EMFMessage createBoostsVariable() {
         Logging.debug("Creating {boosts} replacement for " + baitId);
         List<Component> message = new ArrayList<>();
-        message.addAll(appendRarityBoosts().getComponentListMessage());
-        message.addAll(appendFishBoosts().getComponentListMessage());
+        message.addAll(appendRarityBoosts().getListMessage());
+        message.addAll(appendFishBoosts().getListMessage());
         return EMFListMessage.ofList(message);
     }
 

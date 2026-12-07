@@ -117,7 +117,7 @@ public class Rarity extends ConfigBase implements IRarity {
     }
 
     public @NonNull Component getDisplayName() {
-        return getDisplayNameMessage().getComponentMessage();
+        return getDisplayNameMessage().getMessage();
     }
 
     public @NonNull EMFSingleMessage getDisplayNameMessage() {

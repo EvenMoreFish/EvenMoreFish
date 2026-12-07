@@ -6,7 +6,7 @@ import com.oheers.fish.config.ConfigBase;
 import com.oheers.fish.config.MainConfig;
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.Message;
 
 import java.io.File;
 
@@ -28,7 +28,7 @@ public class RodConversion {
         MainConfig.getInstance().save();
 
         Logging.info(
-            ComponentMessage.componentMessage("<yellow>Your nbt-rod config has been automatically converted to the new format.").get()
+            Message.message("<yellow>Your nbt-rod config has been automatically converted to the new format.").get()
         );
     }
 

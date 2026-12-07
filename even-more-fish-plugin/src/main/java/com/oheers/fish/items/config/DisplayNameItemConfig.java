@@ -8,7 +8,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import com.oheers.fish.items.config.ItemConfig;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.Message;
 import uk.firedev.daisylib.messages.replacer.Replacer;
 import uk.firedev.daisylib.utils.MessageUtils;
 
@@ -46,7 +46,7 @@ public class DisplayNameItemConfig extends ItemConfig<String> {
                 replacer.addReplacements(replacements);
             }
             item.editMeta(meta -> {
-                Component display = ComponentMessage.componentMessage(value)
+                Component display = Message.message(value)
                     .replace(replacer)
                     .parsePlaceholderAPI(player)
                     .get();

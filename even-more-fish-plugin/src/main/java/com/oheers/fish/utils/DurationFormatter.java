@@ -41,7 +41,7 @@ public record DurationFormatter(@NonNull TimeUnit timeUnit) {
         if (value <= 0) {
             return;
         }
-        list.add(timeUnit.getFormat(value).getComponentMessage());
+        list.add(timeUnit.getFormat(value).getMessage());
     }
 
     private enum Unit {

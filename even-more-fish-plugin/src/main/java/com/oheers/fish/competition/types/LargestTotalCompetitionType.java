@@ -19,7 +19,7 @@ public class LargestTotalCompetitionType implements CompetitionType {
 
     @Override
     public @NonNull Component getTypeVariable(@NonNull Competition competition) {
-        return ConfigMessage.COMPETITION_TYPE_LARGEST_TOTAL.getMessage().getComponentMessage();
+        return ConfigMessage.COMPETITION_TYPE_LARGEST_TOTAL.getMessage().getMessage();
     }
 
     @Override
@@ -54,7 +54,7 @@ public class LargestTotalCompetitionType implements CompetitionType {
     public @NonNull Component formatLeaderboardEntry(@NonNull CompetitionEntry entry) {
         EMFMessage message = ConfigMessage.LEADERBOARD_LARGEST_TOTAL.getMessage();
         message.setAmount(FishUtils.roundFloat(entry.getValue(), 1));
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

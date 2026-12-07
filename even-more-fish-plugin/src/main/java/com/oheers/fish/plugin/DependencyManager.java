@@ -65,11 +65,11 @@ public class DependencyManager implements Listener {
 
         ObjectProcessor.registerProcessor(
             EMFSingleMessage.class,
-            EMFSingleMessage::getComponentListMessage
+            EMFSingleMessage::getListMessage
         );
         ObjectProcessor.registerProcessor(
             EMFListMessage.class,
-            EMFListMessage::getComponentListMessage
+            EMFListMessage::getListMessage
         );
         ObjectProcessor.registerProcessor(
             IRarity.class,

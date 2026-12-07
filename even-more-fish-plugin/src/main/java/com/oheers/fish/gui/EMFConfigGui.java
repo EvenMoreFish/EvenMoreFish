@@ -41,7 +41,7 @@ public abstract class EMFConfigGui extends de.themoep.inventorygui.config.Config
 
     @Override
     public Component getTitle() {
-        return guiConfig.getTitle().getComponentMessage(player);
+        return guiConfig.getTitle().getMessage(player);
     }
 
     @Override

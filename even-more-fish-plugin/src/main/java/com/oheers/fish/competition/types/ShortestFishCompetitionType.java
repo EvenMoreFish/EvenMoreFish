@@ -19,7 +19,7 @@ public class ShortestFishCompetitionType implements CompetitionType {
 
     @Override
     public @NonNull Component getTypeVariable(@NonNull Competition competition) {
-        return ConfigMessage.COMPETITION_TYPE_SHORTEST.getMessage().getComponentMessage();
+        return ConfigMessage.COMPETITION_TYPE_SHORTEST.getMessage().getMessage();
     }
 
     @Override
@@ -59,7 +59,7 @@ public class ShortestFishCompetitionType implements CompetitionType {
     public @NonNull Component formatLeaderboardEntry(@NonNull CompetitionEntry entry) {
         EMFMessage message = ConfigMessage.LEADERBOARD_SHORTEST_FISH.getMessage();
         message.setLength(FishUtils.roundFloat(entry.getValue(), 1));
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

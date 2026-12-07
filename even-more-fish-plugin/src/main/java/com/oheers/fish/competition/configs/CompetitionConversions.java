@@ -7,7 +7,7 @@ import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.Message;
 
 import java.io.File;
 import java.util.List;
@@ -52,7 +52,7 @@ public class CompetitionConversions {
         file.delete();
 
         Logging.info(
-            ComponentMessage.componentMessage("<yellow>Your competition configs have been automatically converted to the new format.").get()
+            Message.message("<yellow>Your competition configs have been automatically converted to the new format.").get()
         );
     }
 

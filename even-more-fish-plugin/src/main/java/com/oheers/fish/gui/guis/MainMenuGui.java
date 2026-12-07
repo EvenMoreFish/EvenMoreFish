@@ -19,9 +19,9 @@ public class MainMenuGui extends EMFConfigGui {
         );
         addReplacement("{toggle-status}", () -> {
             if (EvenMoreFish.getInstance().getToggle().isCustomFishingDisabled(player)) {
-                return ConfigMessage.CUSTOM_FISHING_DISABLED.getMessage().getComponentMessage(player);
+                return ConfigMessage.CUSTOM_FISHING_DISABLED.getMessage().getMessage(player);
             } else {
-                return ConfigMessage.CUSTOM_FISHING_ENABLED.getMessage().getComponentMessage(player);
+                return ConfigMessage.CUSTOM_FISHING_ENABLED.getMessage().getMessage(player);
             }
         });
     }

@@ -59,7 +59,7 @@ public class CompetitionBossbar {
         layoutMessage.setVariable("{prefix}", prefix);
         layoutMessage.setVariable("{time-formatted}", FishUtils.timeFormat(timeLeft));
         layoutMessage.setVariable("{remaining}", ConfigMessage.BAR_REMAINING.getMessage());
-        bar.name(layoutMessage.getComponentMessage());
+        bar.name(layoutMessage.getMessage());
     }
 
     public void show() {

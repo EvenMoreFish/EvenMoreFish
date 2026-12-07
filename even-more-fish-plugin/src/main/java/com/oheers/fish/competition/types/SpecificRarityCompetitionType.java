@@ -34,7 +34,7 @@ public class SpecificRarityCompetitionType implements CompetitionType {
         EMFMessage message = ConfigMessage.COMPETITION_TYPE_SPECIFIC_RARITY.getMessage();
         message.setRarity(selectedRarity);
         message.setAmount(competition.getNumberNeeded());
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override
@@ -82,7 +82,7 @@ public class SpecificRarityCompetitionType implements CompetitionType {
     public @NonNull Component formatLeaderboardEntry(@NonNull CompetitionEntry entry) {
         EMFMessage message = ConfigMessage.LEADERBOARD_MOST_FISH.getMessage();
         message.setAmount((int) entry.getValue());
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

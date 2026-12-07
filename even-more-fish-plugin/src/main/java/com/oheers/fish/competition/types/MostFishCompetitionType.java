@@ -18,7 +18,7 @@ public class MostFishCompetitionType implements CompetitionType {
 
     @Override
     public @NonNull Component getTypeVariable(@NonNull Competition competition) {
-        return ConfigMessage.COMPETITION_TYPE_MOST.getMessage().getComponentMessage();
+        return ConfigMessage.COMPETITION_TYPE_MOST.getMessage().getMessage();
     }
 
     @Override
@@ -50,7 +50,7 @@ public class MostFishCompetitionType implements CompetitionType {
     public @NonNull Component formatLeaderboardEntry(@NonNull CompetitionEntry entry) {
         EMFMessage message = ConfigMessage.LEADERBOARD_MOST_FISH.getMessage();
         message.setAmount((int) entry.getValue());
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

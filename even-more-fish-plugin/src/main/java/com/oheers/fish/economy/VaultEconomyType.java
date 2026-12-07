@@ -100,12 +100,12 @@ public class VaultEconomyType implements EconomyType {
 
         String display = MainConfig.getInstance().getEconomyDisplay(this);
         if (display == null) {
-            return EMFSingleMessage.fromString(worthFormatted).getComponentMessage();
+            return EMFSingleMessage.fromString(worthFormatted).getMessage();
         }
         EMFSingleMessage message = EMFSingleMessage.fromString(display);
         message.setVariable("{amount}", worthFormatted);
         message.setVariable("{raw-amount}", FishUtils.roundDouble(worth, VaultWrapper.get().getEconomy().fractionalDigits()));
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

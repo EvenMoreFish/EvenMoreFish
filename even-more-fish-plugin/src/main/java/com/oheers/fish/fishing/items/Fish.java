@@ -291,7 +291,7 @@ public class Fish implements IFish {
         newLoreLine.setLength(length);
         newLoreLine.setRarity(this.rarity.getLorePrep());
 
-        return newLoreLine.getComponentListMessage();
+        return newLoreLine.getListMessage();
     }
 
     /**
@@ -373,7 +373,7 @@ public class Fish implements IFish {
 
     @Override
     public @NonNull Component getDisplayName() {
-        return getDisplayNameMessage().getComponentMessage(fisherman);
+        return getDisplayNameMessage().getMessage(fisherman);
     }
 
     public @NonNull EMFSingleMessage getDisplayNameMessage() {

@@ -14,9 +14,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import uk.firedev.daisylib.messages.message.ComponentListMessage;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
-import uk.firedev.daisylib.messages.message.ComponentSingleMessage;
+import uk.firedev.daisylib.messages.message.ListMessage;
+import uk.firedev.daisylib.messages.message.Message;
+import uk.firedev.daisylib.messages.message.SingleMessage;
 import uk.firedev.daisylib.messages.message.MessageType;
 
 import java.util.Collection;
@@ -29,13 +29,13 @@ public abstract class EMFMessage {
     protected boolean perPlayer = true;
     protected OfflinePlayer relevantPlayer = null;
 
-    public static EMFMessage fromUnderlying(@NonNull ComponentMessage<?, ?> message) {
-        if (message instanceof ComponentListMessage listMessage) {
+    public static EMFMessage fromUnderlying(@NonNull Message<?, ?> message) {
+        if (message instanceof ListMessage listMessage) {
             return EMFListMessage.ofUnderlying(listMessage);
-        } else if (message instanceof ComponentSingleMessage singleMessage) {
+        } else if (message instanceof SingleMessage singleMessage) {
             return EMFSingleMessage.ofUnderlying(singleMessage);
         } else {
-            throw new IllegalArgumentException("Unknown ComponentMessage type");
+            throw new IllegalArgumentException("Unknown Message type");
         }
     }
 
@@ -43,11 +43,11 @@ public abstract class EMFMessage {
 
     public abstract EMFMessage createCopy();
 
-    public abstract @NonNull ComponentMessage<?, ?> getUnderlying();
+    public abstract @NonNull Message<?, ?> getUnderlying();
 
-    public abstract void setUnderlying(@NonNull ComponentMessage<?, ?> message);
+    public abstract void setUnderlying(@NonNull Message<?, ?> message);
 
-    public abstract ComponentMessage<?, ?> processPlaceholders(@Nullable OfflinePlayer player);
+    public abstract Message<?, ?> processPlaceholders(@Nullable OfflinePlayer player);
 
     public final void send(@NonNull Audience target) {
         if (getUnderlying().isEmpty()) {
@@ -75,17 +75,17 @@ public abstract class EMFMessage {
         targets.forEach(this::sendActionBar);
     }
 
-    public final @NonNull Component getComponentMessage() {
-        return getComponentMessage(null);
+    public final @NonNull Component getMessage() {
+        return getMessage(null);
     }
 
-    public abstract @NonNull Component getComponentMessage(@Nullable OfflinePlayer player);
+    public abstract @NonNull Component getMessage(@Nullable OfflinePlayer player);
 
-    public final @NonNull List<Component> getComponentListMessage() {
-        return getComponentListMessage(null);
+    public final @NonNull List<Component> getListMessage() {
+        return getListMessage(null);
     }
 
-    public abstract @NonNull List<Component> getComponentListMessage(@Nullable OfflinePlayer player);
+    public abstract @NonNull List<Component> getListMessage(@Nullable OfflinePlayer player);
 
     public abstract @NonNull String getLegacyMessage(@Nullable OfflinePlayer player);
 
@@ -338,7 +338,7 @@ public abstract class EMFMessage {
     public void setBait(@NonNull final BaitHandler bait, @Nullable final ItemStack baitItem) {
         setVariable("{bait_theme}", "");
 
-        Component display = bait.format(bait.getDisplayName()).getComponentMessage().hoverEvent(baitItem);
+        Component display = bait.format(bait.getDisplayName()).getMessage().hoverEvent(baitItem);
         setVariable("{bait}", display);
     }
 

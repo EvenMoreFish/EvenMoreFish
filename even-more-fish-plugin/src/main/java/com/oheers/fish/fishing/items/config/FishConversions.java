@@ -5,7 +5,7 @@ import com.oheers.fish.api.Logging;
 import com.oheers.fish.config.ConfigBase;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
 import org.jspecify.annotations.NonNull;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
+import uk.firedev.daisylib.messages.message.Message;
 
 import java.io.File;
 
@@ -45,8 +45,8 @@ public class FishConversions extends RarityConversions {
         file.delete();
 
         Logging.info(
-            ComponentMessage.componentMessage("<yellow>Your fish configs have been automatically converted to the new format.").get(),
-            ComponentMessage.componentMessage("<yellow>They are now located in the rarity files.").get()
+            Message.message("<yellow>Your fish configs have been automatically converted to the new format.").get(),
+            Message.message("<yellow>They are now located in the rarity files.").get()
         );
     }
 

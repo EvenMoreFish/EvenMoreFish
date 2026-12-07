@@ -126,12 +126,12 @@ public class ExcellentEconomyType implements EconomyType {
 
         String display = MainConfig.getInstance().getEconomyDisplay(this);
         if (display == null) {
-            return EMFSingleMessage.fromString(worthFormatted).getComponentMessage();
+            return EMFSingleMessage.fromString(worthFormatted).getMessage();
         }
         EMFSingleMessage message = EMFSingleMessage.fromString(display);
         message.setVariable("{amount}", worthFormatted);
         message.setVariable("{raw-amount}", currency.formatRaw(worth));
-        return message.getComponentMessage();
+        return message.getMessage();
     }
 
     @Override

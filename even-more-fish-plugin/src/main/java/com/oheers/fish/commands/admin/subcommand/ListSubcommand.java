@@ -94,10 +94,10 @@ public class ListSubcommand implements EMFCommand {
             TextComponent.Builder rarityBuilder = Component.text();
             EMFSingleMessage message = EMFSingleMessage.fromString("<gray>[</gray>{rarity}<gray>]</gray>");
             message.setVariable("{rarity}", rarity.getDisplayName());
-            rarityBuilder.append(message.getComponentMessage());
+            rarityBuilder.append(message.getMessage());
             rarityBuilder.hoverEvent(HoverEvent.hoverEvent(
                 HoverEvent.Action.SHOW_TEXT,
-                EMFSingleMessage.fromString("Click to view " + rarity.getId() + " fish.").getComponentMessage()
+                EMFSingleMessage.fromString("Click to view " + rarity.getId() + " fish.").getMessage()
             ));
             rarityBuilder.clickEvent(ClickEvent.runCommand("/emf admin list fish " + rarity.getId()));
             builder.append(rarityBuilder);
@@ -113,7 +113,7 @@ public class ListSubcommand implements EMFCommand {
             TextComponent.Builder fishBuilder = Component.text();
             EMFSingleMessage message = EMFSingleMessage.fromString("<gray>[</gray>{fish}<gray>]</gray>");
             message.setVariable("{fish}", fish.getDisplayName());
-            fishBuilder.append(message.getComponentMessage());
+            fishBuilder.append(message.getMessage());
             fishBuilder.hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, Component.text("Click to receive fish")));
             fishBuilder.clickEvent(ClickEvent.runCommand("/emf admin fish " + rarity.getId() + " " + fish.getId().replace(" ", "_")));
             builder.append(fishBuilder);

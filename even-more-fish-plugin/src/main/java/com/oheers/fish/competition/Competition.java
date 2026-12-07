@@ -499,7 +499,7 @@ public class Competition {
             message.setRarity(entry.getFish().getRarity().getDisplayName());
             message.setFishCaught(entry.getFish().getDisplayName());
 
-            leaderboard.add(message.getComponentMessage());
+            leaderboard.add(message.getMessage());
         }
 
         return EMFListMessage.ofList(leaderboard);
