@@ -19,6 +19,7 @@ import com.oheers.fish.competition.timer.CompetitionTimer;
 import com.oheers.fish.config.MainConfig;
 import com.oheers.fish.config.MessageConfig;
 import com.oheers.fish.database.DatabaseUtil;
+import com.oheers.fish.database.data.manager.DataManager;
 import com.oheers.fish.database.model.CompetitionReport;
 import com.oheers.fish.database.model.user.UserReport;
 import com.oheers.fish.messages.ConfigMessage;
@@ -510,7 +511,8 @@ public class Competition {
             return;
         }
 
-        UserReport userReport = EvenMoreFish.getInstance().getPluginDataManager().getUserReportDataManager().get(String.valueOf(entry.getPlayer()));
+        DataManager<UserReport> userReportDataManager = EvenMoreFish.getInstance().getPluginDataManager().getUserReportDataManager();
+        UserReport userReport = userReportDataManager.get(String.valueOf(entry.getPlayer()));
         if (userReport == null) {
             EvenMoreFish.getInstance().getLogger().severe("Could not fetch User Report for " + entry.getPlayer() + ", their data has not been modified.");
             return;
@@ -521,6 +523,7 @@ public class Competition {
         }
 
         userReport.incrementCompetitionsJoined(1);
+        userReportDataManager.update(String.valueOf(entry.getPlayer()), userReport);
     }
 
     private void handleRewards(List<CompetitionEntry> entries) {
