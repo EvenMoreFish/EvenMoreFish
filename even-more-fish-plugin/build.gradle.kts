@@ -172,7 +172,8 @@ val copyVersions = tasks.register<Copy>("copyVersions") {
         ":versions:1-21:5-11:build",
         ":versions:26-1:build",
         ":versions:26-2:build",
-        ":versions:26-3:build"
+        ":versions:26-3:build",
+        ":versions:26-4:build"
     )
 
     from(project(":versions:1-21:1-4").layout.buildDirectory.dir("libs"))
@@ -180,6 +181,7 @@ val copyVersions = tasks.register<Copy>("copyVersions") {
     from(project(":versions:26-1").layout.buildDirectory.dir("libs"))
     from(project(":versions:26-2").layout.buildDirectory.dir("libs"))
     from(project(":versions:26-3").layout.buildDirectory.dir("libs"))
+    from(project(":versions:26-4").layout.buildDirectory.dir("libs"))
     into(file("src/main/resources/versions"))
 }
 

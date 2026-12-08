@@ -20,3 +20,4 @@ include(":versions:1-21:5-11") // 1.21.5 to 1.21.11
 include(":versions:26-1")
 include(":versions:26-2")
 include(":versions:26-3")
+include(":versions:26-4")
