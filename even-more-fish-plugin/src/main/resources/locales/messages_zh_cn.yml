@@ -216,6 +216,8 @@ toggle:
 admin:
   # Opens an /emf shop for another player
   open-fish-shop: <green>为玩家{player}打开了钓鱼商店.
+  # Opens an /emf baits for another player
+  open-baits-menu: <white>Opened baits menu for {player}.
   # When a fish is given to a player
   given-player-fish: <green>你给予 {player} 一条 {fish}.
   # When a bait is given to a player
@@ -297,4 +299,4 @@ exploits:
     blocked: "<white>There are no more fish in this area. Try moving your hook at least {range} blocks away."
 # ATTENTION ATTENTION ATTENTION
 # DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
-version: 15
+version: 16

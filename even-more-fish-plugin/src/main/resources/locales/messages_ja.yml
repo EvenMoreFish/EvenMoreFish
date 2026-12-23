@@ -216,6 +216,8 @@ toggle:
 admin:
   # Opens an /emf shop for another player
   open-fish-shop: <white>{player} のショップイベントリを開きました。
+  # Opens an /emf baits for another player
+  open-baits-menu: <white>Opened baits menu for {player}.
   # When a fish is given to a player
   given-player-fish: <white>{player} に {fish} を与えました。
   # When a bait is given to a player
@@ -297,4 +299,4 @@ exploits:
     blocked: "<white>このエリアにはこれ以上魚がいません。釣り場を{range}ブロック以上移動してください。"
 # ATTENTION ATTENTION ATTENTION
 # DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
-version: 15
+version: 16
