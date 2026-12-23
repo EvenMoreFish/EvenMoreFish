@@ -24,6 +24,7 @@ public enum ConfigMessage {
     ADMIN_GIVE_PLAYER_BAIT(PrefixType.ADMIN, "admin.given-player-bait"),
     ADMIN_GIVE_PLAYER_FISH(PrefixType.ADMIN, "admin.given-player-fish"),
     ADMIN_OPEN_FISH_SHOP(PrefixType.ADMIN, "admin.open-fish-shop"),
+    ADMIN_OPEN_BAITS_MENU(PrefixType.ADMIN, "admin.open-baits-menu"),
     ADMIN_CUSTOM_ROD_GIVEN(
         PrefixType.ADMIN,
         "admin.custom-rod-given"

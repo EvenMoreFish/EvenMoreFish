@@ -243,6 +243,8 @@ toggle:
 admin:
   # Opens an /emf shop for another player
   open-fish-shop: <white>Opened a shop inventory for {player}.
+  # Opens an /emf baits for another player
+  open-baits-menu: <white>Opened baits menu for {player}.
   # When a fish is given to a player
   given-player-fish: <white>You have given {player} a {fish}.
   # When a bait is given to a player
@@ -339,4 +341,4 @@ exploits:
 
 # ATTENTION ATTENTION ATTENTION
 # DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
-version: 15
+version: 16

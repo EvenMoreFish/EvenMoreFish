@@ -18,6 +18,7 @@ public class UserPerms {
     public static final String HELP = "emf.help";
     public static final String APPLYBAITS = "emf.applybaits";
     public static final String JOURNAL = "emf.journal";
+    public static final String BAITS = "emf.baits";
 
     // IMPORTANT: When adding toggle permissions, add them to emf.toggle's children in build.gradle.kts.
     public static final String TOGGLE_FISHING = "emf.toggle.fishing";

@@ -38,6 +38,7 @@ public class MainConfig extends ConfigBase {
     private final String sellAllSubCommandName;
     private final String applyBaitsSubCommandName;
     private final String journalSubCommandName;
+    private final String baitsSubCommandName;
 
     private Map<String, List<Biome>> biomeSets;
     private Map<String, Map<String, Double>> regionBoosts;
@@ -61,6 +62,7 @@ public class MainConfig extends ConfigBase {
         this.sellAllSubCommandName = getConfig().getString("command.subcommands.sellall", "sellall");
         this.applyBaitsSubCommandName = getConfig().getString("command.subcommands.applybaits", "applybaits");
         this.journalSubCommandName = getConfig().getString("command.subcommands.journal", "journal");
+        this.baitsSubCommandName = getConfig().getString("command.subcommands.baits", "baits");
 
         this.biomeSets = loadBiomeSets();
         this.regionBoosts = loadRegionBoosts();
@@ -316,6 +318,10 @@ public class MainConfig extends ConfigBase {
 
     public String getJournalSubCommandName() {
         return journalSubCommandName;
+    }
+
+    public String getBaitsSubCommandName() {
+        return baitsSubCommandName;
     }
 
     public boolean useOldBaseCommandBehavior() {

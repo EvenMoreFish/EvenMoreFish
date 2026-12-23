@@ -6,6 +6,7 @@ import com.oheers.fish.Checks;
 import com.oheers.fish.EvenMoreFish;
 import com.oheers.fish.commands.EMFCommand;
 import com.oheers.fish.commands.HelpMessage;
+import com.oheers.fish.commands.main.subcommand.BaitsSubcommand;
 import com.oheers.fish.competition.Competition;
 import com.oheers.fish.competition.CompetitionManager;
 import com.oheers.fish.config.MainConfig;
@@ -69,6 +70,7 @@ public class MainCommand implements EMFCommand {
             .then(top())
             .then(sellAll())
             .then(applyBaits())
+            .then(baits())
             .build();
     }
 
@@ -78,6 +80,10 @@ public class MainCommand implements EMFCommand {
 
     protected @NonNull ArgumentBuilder<CommandSourceStack, ?> shop() {
         return new ShopSubcommand(MainConfig.getInstance().getShopSubCommandName()).get();
+    }
+
+    protected @NonNull ArgumentBuilder<CommandSourceStack, ?> baits() {
+        return new BaitsSubcommand(MainConfig.getInstance().getBaitsSubCommandName()).get();
     }
 
     protected @NonNull ArgumentBuilder<CommandSourceStack, ?> journal() {

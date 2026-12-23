@@ -271,6 +271,8 @@ command:
     applybaits: "applybaits"
     # The /emf journal command
     journal: "journal"
+    # The /emf baits command
+    baits: "baits"
 
   # Should the base command show the help text instead of opening the GUI?
   # This is always true if the player doesn't have the /emf gui permission.
@@ -320,5 +322,5 @@ dimension-fishing:
 
 # ATTENTION ATTENTION ATTENTION
 # DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
-version: 13
+version: 14
 
