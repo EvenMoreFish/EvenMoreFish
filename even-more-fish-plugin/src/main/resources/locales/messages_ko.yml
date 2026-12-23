@@ -216,6 +216,8 @@ toggle:
 admin:
   # Opens an /emf shop for another player
   open-fish-shop: <white>{player}에게 상점 보관함을 열었습니다.
+  # Opens an /emf baits for another player
+  open-baits-menu: <white>Opened baits menu for {player}.
   # When a fish is given to a player
   given-player-fish: <white>{player}에게 {fish}을(를) 주었습니다.
   # When a bait is given to a player
@@ -297,4 +299,4 @@ exploits:
     blocked: "<white>이 영역에는 더 이상 물고기가 없습니다. 낚시 찌를 최소한 {range}블록만큼 떨어뜨려 주세요."
 # ATTENTION ATTENTION ATTENTION
 # DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
-version: 15
+version: 16
