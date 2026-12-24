@@ -8,7 +8,7 @@ import com.oheers.fish.api.fishing.CatchType;
 import com.oheers.fish.api.fishing.items.IFish;
 import com.oheers.fish.api.requirement.Requirement;
 import com.oheers.fish.api.reward.Reward;
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import com.oheers.fish.exceptions.InvalidFishException;
 import com.oheers.fish.items.ItemFactory;
 import com.oheers.fish.items.config.DisplayNameItemConfig;
@@ -236,7 +236,7 @@ public class Fish implements IFish {
             return;
         }
 
-        Scheduling.getInstance().runTask(player, () -> player.addPotionEffect(effect));
+        Scheduling.runTask(player, () -> player.addPotionEffect(effect));
     }
 
     // prepares it to be given to the player

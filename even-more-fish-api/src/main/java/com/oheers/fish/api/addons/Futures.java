@@ -20,7 +20,7 @@
 
 package com.oheers.fish.api.addons;
 
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
@@ -45,7 +45,7 @@ public final class Futures {
             if (Bukkit.isPrimaryThread()) {
                 consumer.accept(value, exception);
             } else {
-                Scheduling.getInstance().runTask(() -> consumer.accept(value, exception));
+                Scheduling.runTask(() -> consumer.accept(value, exception));
             }
         });
     }

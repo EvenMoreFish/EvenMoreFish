@@ -3,7 +3,7 @@ package com.oheers.fish.api.boost;
 import com.oheers.fish.api.registry.RegistryItem;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An external modifier consulted every time EvenMoreFish rolls a rarity for a catch.
@@ -13,6 +13,7 @@ import org.jspecify.annotations.NonNull;
  * a rarity's configured weight for a single roll. The {@link #getKey() key} should be
  * the registering plugin's name.
  */
+@NullMarked
 public interface RarityWeightBoost extends RegistryItem {
 
     /**
@@ -28,6 +29,6 @@ public interface RarityWeightBoost extends RegistryItem {
      *         {@code 1.0} make it more likely, values between {@code 0.0} and {@code 1.0}
      *         make it less likely. Must not be negative.
      */
-    double weightMultiplier(@NonNull Player fisher, @NonNull Location location, @NonNull String rarityId);
+    double weightMultiplier(Player fisher, Location location, String rarityId);
 
 }

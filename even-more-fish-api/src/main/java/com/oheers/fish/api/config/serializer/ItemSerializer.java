@@ -2,11 +2,10 @@ package com.oheers.fish.api.config.serializer;
 
 import com.oheers.fish.api.Logging;
 import com.oheers.fish.api.addons.ItemAddon;
-import com.oheers.fish.api.addons.ItemAddonRegistry;
 import com.oheers.fish.api.registry.EMFRegistry;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
@@ -16,13 +15,14 @@ import java.util.Locale;
  * <p>
  * Also checks item addons by default.
  */
+@NullMarked
 public class ItemSerializer implements EMFSerializer<ItemStack> {
 
     private static final ItemSerializer INSTANCE = new ItemSerializer();
 
     private ItemSerializer() {}
 
-    public static @NonNull ItemSerializer get() {
+    public static ItemSerializer get() {
         return INSTANCE;
     }
 
@@ -32,7 +32,7 @@ public class ItemSerializer implements EMFSerializer<ItemStack> {
      * Checks all item addons, and falls back to material name if none match.
      */
     @Override
-    public @NonNull String serialize(@NonNull ItemStack element) {
+    public String serialize(ItemStack element) {
         return serialize(element, true);
     }
 
@@ -41,7 +41,7 @@ public class ItemSerializer implements EMFSerializer<ItemStack> {
      * <p>
      * Optionally checks for item addons.
      */
-    public @NonNull String serialize(@NonNull ItemStack element, boolean useItemAddons) {
+    public String serialize(ItemStack element, boolean useItemAddons) {
         if (useItemAddons) {
             for (ItemAddon addon : EMFRegistry.ITEM_ADDON.getRegistry().values()) {
                 String string = addon.convertToString(element);

@@ -24,6 +24,7 @@ package com.oheers.fish.api;
 import com.oheers.fish.api.plugin.EMFPlugin;
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;
@@ -57,6 +58,7 @@ import java.util.logging.Level;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+@NullMarked
 public class FileUtil {
 
     private FileUtil() {
@@ -65,7 +67,7 @@ public class FileUtil {
 
     private static final Map<File, URLClassLoader> fileClassLoaders = new HashMap<>();
 
-    public static <T> @NonNull List<Class<? extends T>> findClasses(@NonNull final File file, @NonNull final Class<T> clazz) {
+    public static <T> List<Class<? extends T>> findClasses(final File file, final Class<T> clazz) {
         if (!file.exists()) {
             return Collections.emptyList();
         }
@@ -99,7 +101,7 @@ public class FileUtil {
         return classes;
     }
 
-    private static @NonNull List<String> matchingNames(final File file) {
+    private static List<String> matchingNames(final File file) {
         final List<String> matches = new ArrayList<>();
         try {
             final URL jar = file.toURI().toURL();
@@ -120,7 +122,7 @@ public class FileUtil {
         return matches;
     }
 
-    private static <T> @Nullable Class<? extends T> loadClass(final @NonNull URLClassLoader loader, final String match, @NonNull final Class<T> clazz) throws ClassNotFoundException {
+    private static <T> @Nullable Class<? extends T> loadClass(final URLClassLoader loader, final String match, final Class<T> clazz) throws ClassNotFoundException {
         try {
             final Class<?> loaded = loader.loadClass(match);
             if (clazz.isAssignableFrom(loaded)) {
@@ -153,7 +155,7 @@ public class FileUtil {
      *           If file creation or resource copying fails, error messages will be logged
      *           through the plugin's logger.
      */
-    public static Optional<File> loadFileOrResource(@NonNull File directory, @NonNull String fileName, @NonNull String resourceName, @NonNull Plugin plugin, boolean overwrite) {
+    public static Optional<File> loadFileOrResource(File directory, String fileName, String resourceName, Plugin plugin, boolean overwrite) {
         Objects.requireNonNull(directory, "directory cannot be null");
         Objects.requireNonNull(fileName, "fileName cannot be null");
         Objects.requireNonNull(resourceName, "resourceName cannot be null");
@@ -196,11 +198,11 @@ public class FileUtil {
         }
     }
 
-    public static Optional<File> loadFileOrResource(@NonNull File directory, @NonNull String fileName, @NonNull String resourceName, @NonNull Plugin plugin) {
+    public static Optional<File> loadFileOrResource(File directory, String fileName, String resourceName, Plugin plugin) {
         return loadFileOrResource(directory, fileName, resourceName, plugin, false);
     }
 
-    public static List<File> getFilesInDirectoryWithExtension(@NonNull File directory, @Nullable String extension, boolean ignoreUnderscoreFiles, boolean recursive) {
+    public static List<File> getFilesInDirectoryWithExtension(File directory, @Nullable String extension, boolean ignoreUnderscoreFiles, boolean recursive) {
         List<File> finalList = new ArrayList<>();
         if (!directory.exists() || !directory.isDirectory()) {
             return finalList;
@@ -235,11 +237,11 @@ public class FileUtil {
      * @param recursive Should this also search subdirectories?
      * @return A list of files in the directory. Returns an empty list if none.
      */
-    public static List<File> getFilesInDirectory(@NonNull File directory, boolean ignoreUnderscoreFiles, boolean recursive) {
+    public static List<File> getFilesInDirectory(File directory, boolean ignoreUnderscoreFiles, boolean recursive) {
         return getFilesInDirectoryWithExtension(directory, null, ignoreUnderscoreFiles, recursive);
     }
 
-    public static boolean doesDirectoryContainFile(@NonNull File directory, @NonNull String fileName, boolean recursive) {
+    public static boolean doesDirectoryContainFile(File directory, String fileName, boolean recursive) {
         for (File file : getFilesInDirectory(directory, false, recursive)) {
             if (file.getName().equals(fileName)) {
                 return true;
@@ -256,7 +258,7 @@ public class FileUtil {
      * @return Set of .addon filenames (just names, not full paths)
      * @throws IOException If there's an error reading the JAR
      */
-    public static Set<String> getAddonFilenames(@NonNull Class<?> clazz, String jarPath) throws IOException {
+    public static Set<String> getAddonFilenames(Class<?> clazz, String jarPath) throws IOException {
         URL jarLocation = clazz.getProtectionDomain().getCodeSource().getLocation();
         Optional<File> jarFile = fromURL(jarLocation);
         if (jarFile.isEmpty()) {
@@ -277,7 +279,7 @@ public class FileUtil {
         }
     }
 
-    private static Optional<File> fromURL(@NonNull URL jarLocation) {
+    private static Optional<File> fromURL(URL jarLocation) {
         try {
             return Optional.of(new File(jarLocation.toURI()));
         } catch (URISyntaxException e) {
@@ -294,9 +296,9 @@ public class FileUtil {
      * @param filter Predicate to determine which files to include
      */
     public static void loadFilesFromJarDirectory(
-            @NonNull String jarDirectory,
-            @NonNull File targetDirectory,
-            @NonNull Predicate<String> filter,
+            String jarDirectory,
+            File targetDirectory,
+            Predicate<String> filter,
             boolean overwrite
     ) {
         final List<String> fileList = getFilesFromJarDirectory(jarDirectory);
@@ -325,7 +327,7 @@ public class FileUtil {
      * @param jarDirectory The directory to scan (e.g., "rarities")
      * @return List of file paths in format "directory/file.ext"
      */
-    public static List<String> getFilesFromJarDirectory(@NonNull String jarDirectory) {
+    public static List<String> getFilesFromJarDirectory(String jarDirectory) {
         try {
             // Remove trailing slash if present
             String dirPath = jarDirectory.endsWith("/")
@@ -409,7 +411,7 @@ public class FileUtil {
      * <p>
      * Potentially dangerous depending on where it's used.
      */
-    public static void deleteDirectory(@NonNull File directory) {
+    public static void deleteDirectory(File directory) {
         if (!directory.exists()) {
             return;
         }

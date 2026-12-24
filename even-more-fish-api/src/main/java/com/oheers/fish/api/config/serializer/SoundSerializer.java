@@ -4,20 +4,21 @@ import com.oheers.fish.api.Logging;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.NamespacedKey;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+@NullMarked
 public class SoundSerializer implements EMFSerializer<Sound> {
 
     private static final SoundSerializer INSTANCE = new SoundSerializer();
 
     private SoundSerializer() {}
 
-    public static @NonNull SoundSerializer get() {
+    public static SoundSerializer get() {
         return INSTANCE;
     }
 
-    public @NonNull String serialize(@NonNull Sound element) {
+    public String serialize(Sound element) {
         return element.name().asString() + "," + element.volume() + "," + element.pitch();
     }
 

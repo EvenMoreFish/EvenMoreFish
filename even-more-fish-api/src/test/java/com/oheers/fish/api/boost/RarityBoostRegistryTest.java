@@ -1,6 +1,7 @@
 package com.oheers.fish.api.boost;
 
 import com.oheers.fish.api.plugin.EMFPlugin;
+import com.oheers.fish.api.registry.EMFRegistry;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
@@ -20,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RarityBoostRegistryTest {
 
-    private final RarityBoostRegistry registry = RarityBoostRegistry.getInstance();
+    private final RarityBoostRegistry registry = EMFRegistry.RARITY_BOOST;
     private final Player fisher = Mockito.mock(Player.class);
     private final Location location = new Location(null, 0, 0, 0);
 

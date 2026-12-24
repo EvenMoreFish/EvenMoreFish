@@ -3,7 +3,7 @@ package com.oheers.fish;
 import com.devskiller.friendly_id.FriendlyId;
 import com.oheers.fish.api.EMFAPI;
 import com.oheers.fish.api.Logging;
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import com.oheers.fish.api.baits.AbstractBaitManager;
 import com.oheers.fish.api.economy.Economy;
 import com.oheers.fish.api.economy.selling.SoldFish;
@@ -166,7 +166,7 @@ public class EvenMoreFish extends EMFPlugin {
         this.metricsManager.setupMetrics();
 
         CompetitionManager.getInstance().getAutoRunner().start();
-        afkTrackerCleanupTask = Scheduling.getInstance().runTaskTimer(
+        afkTrackerCleanupTask = Scheduling.runTaskTimer(
             AFKFishingTracker::cleanupExpired, 1200L, 1200L);
 
         versionProvider.enable();

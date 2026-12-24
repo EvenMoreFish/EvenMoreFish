@@ -11,7 +11,7 @@ import com.oheers.fish.config.ConfigBase;
 import com.oheers.fish.api.fishing.items.IFish;
 import com.oheers.fish.api.fishing.items.IRarity;
 import com.oheers.fish.api.reward.Reward;
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import com.oheers.fish.competition.configs.CompetitionFile;
 import com.oheers.fish.competition.leaderboard.Leaderboard;
 import com.oheers.fish.competition.timer.CompetitionBackupTimer;
@@ -423,7 +423,7 @@ public class Competition {
     public void applyToLeaderboard(IFish fish, Player fisher) {
         UUID uuid = fisher.getUniqueId();
         // Ensure this is executed on the global scheduler to avoid CMEs.
-        Scheduling.getInstance().runTask(() -> {
+        Scheduling.runTask(() -> {
             scoreGate.acceptScore(() -> manager.getActiveCompetition() == this && competitionType != null,
                 () -> competitionType.applyToLeaderboard(fish, uuid, leaderboard, this));
         });

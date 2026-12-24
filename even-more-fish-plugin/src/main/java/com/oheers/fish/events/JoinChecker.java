@@ -2,7 +2,7 @@ package com.oheers.fish.events;
 
 import com.oheers.fish.EvenMoreFish;
 import com.oheers.fish.api.reward.Reward;
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import com.oheers.fish.competition.Competition;
 import com.oheers.fish.competition.CompetitionManager;
 import com.oheers.fish.database.DatabaseUtil;
@@ -32,11 +32,11 @@ public class JoinChecker implements Listener {
 
         activeComp.getStatusBar().addPlayer(player);
         EMFMessage message = activeComp.format(ConfigMessage.COMPETITION_JOIN);
-        Scheduling.getInstance().runTaskLater(() -> message.send(player), 60L);
+        Scheduling.runTaskLater(() -> message.send(player), 60L);
     }
 
     public void checkRewardsJoin(@NonNull Player player) {
-        Scheduling.getInstance().runTaskLater(() -> Reward.checkCache(player.getUniqueId()), 60L);
+        Scheduling.runTaskLater(() -> Reward.checkCache(player.getUniqueId()), 60L);
     }
 
     // Removes the player from the bar list if they leave the server

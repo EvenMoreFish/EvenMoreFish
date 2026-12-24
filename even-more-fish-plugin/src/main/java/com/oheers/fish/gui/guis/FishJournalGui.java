@@ -6,7 +6,7 @@ import com.oheers.fish.api.Logging;
 import com.oheers.fish.api.fishing.items.IFish;
 import com.oheers.fish.api.fishing.items.IRarity;
 import com.oheers.fish.api.sort.SortType;
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import com.oheers.fish.config.gui.impl.JournalFishGuiConfig;
 import com.oheers.fish.config.gui.impl.JournalRaritiesGuiConfig;
 import com.oheers.fish.database.Database;
@@ -61,7 +61,7 @@ public class FishJournalGui extends EMFConfigGui {
                 return;
             }
             plugin.debug("Fish journal data prepared for %s with user id %d.".formatted(player.getName(), userId));
-            Scheduling.getInstance().runTask(player, () -> {
+            Scheduling.runTask(player, () -> {
                 try {
                     if (!player.isOnline()) {
                         plugin.debug("Skipping fish journal open for %s because the player is offline.".formatted(player.getName()));

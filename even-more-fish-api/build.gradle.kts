@@ -14,6 +14,7 @@ dependencies {
         }
     }
     compileOnly(libs.boostedyaml) // Relocated to "org.evenmorefish.fish.libs.boostedyaml"
+    compileOnly(libs.daisylib) // Relocated to "org.evenmorefish.fish.libs.daisylib"
 
     compileOnly(libs.jspecify)
 }

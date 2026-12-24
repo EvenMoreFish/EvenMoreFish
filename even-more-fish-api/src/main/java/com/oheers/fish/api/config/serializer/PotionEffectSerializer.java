@@ -6,22 +6,23 @@ import io.papermc.paper.registry.RegistryKey;
 import org.bukkit.NamespacedKey;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
+@NullMarked
 public class PotionEffectSerializer implements EMFSerializer<PotionEffect> {
 
     private static final PotionEffectSerializer INSTANCE = new PotionEffectSerializer();
 
     private PotionEffectSerializer() {}
 
-    public static @NonNull PotionEffectSerializer get() {
+    public static PotionEffectSerializer get() {
         return INSTANCE;
     }
 
-    public @NonNull String serialize(@NonNull PotionEffect element) {
+    public String serialize(PotionEffect element) {
         return element.getType().toString().toLowerCase() + "," + element.getAmplifier() + "," + element.getDuration();
     }
 
@@ -40,7 +41,7 @@ public class PotionEffectSerializer implements EMFSerializer<PotionEffect> {
         }
     }
 
-    public @Nullable PotionEffect deserialize(@Nullable String element, @NonNull String separator) {
+    public @Nullable PotionEffect deserialize(@Nullable String element, String separator) {
         if (element == null) {
             return null;
         }

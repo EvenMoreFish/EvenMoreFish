@@ -8,6 +8,7 @@ import com.oheers.fish.api.fishing.items.AbstractFishManager;
 import com.oheers.fish.api.fishing.items.IFish;
 import com.oheers.fish.api.fishing.items.IRarity;
 import com.oheers.fish.api.fishing.items.RarityKey;
+import com.oheers.fish.api.registry.EMFRegistry;
 import com.oheers.fish.api.requirement.RequirementContext;
 import com.oheers.fish.competition.Competition;
 import com.oheers.fish.competition.CompetitionManager;
@@ -590,7 +591,7 @@ public class FishManager extends AbstractFishManager<IRarity> {
      * to the plain configured weight when nothing is registered or no fisher/location is known.
      */
     private ToDoubleFunction<IRarity> externallyBoostedWeight(@Nullable Player fisher, @Nullable Location location) {
-        RarityBoostRegistry boosts = RarityBoostRegistry.getInstance();
+        RarityBoostRegistry boosts = EMFRegistry.RARITY_BOOST;
         if (fisher == null || location == null || boosts.isEmpty()) {
             return IRarity::getWeight;
         }

@@ -3,7 +3,7 @@ package com.oheers.fish.commands.admin.subcommand;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.oheers.fish.EvenMoreFish;
-import com.oheers.fish.api.utils.Scheduling;
+import uk.firedev.daisylib.utils.Scheduling;
 import com.oheers.fish.commands.EMFCommand;
 import com.oheers.fish.commands.DangerousCommandConfirmation;
 import com.oheers.fish.permissions.AdminPerms;
@@ -43,7 +43,7 @@ public class DatabaseSubcommand implements EMFCommand {
                 }
                 EvenMoreFish.getInstance().getPluginDataManager().getDatabaseWorker()
                     .write(() -> EvenMoreFish.getInstance().getPluginDataManager().getDatabase().getMigrationManager().dropFlywaySchemaHistory())
-                    .thenRun(() -> Scheduling.getInstance().runTask(() -> sender.sendMessage("Dropped flyway schema history.")));
+                    .thenRun(() -> Scheduling.runTask(() -> sender.sendMessage("Dropped flyway schema history.")));
                 return 1;
             });
     }
@@ -110,7 +110,7 @@ public class DatabaseSubcommand implements EMFCommand {
                 sender.sendMessage("Resetting EMF database tables, check the logs.");
                 EvenMoreFish.getInstance().getPluginDataManager().getDatabaseWorker()
                     .writeResult(() -> EvenMoreFish.getInstance().getPluginDataManager().resetDatabaseData())
-                    .thenAccept(resetTableCount -> Scheduling.getInstance().runTask(() ->
+                    .thenAccept(resetTableCount -> Scheduling.runTask(() ->
                         sender.sendMessage(
                             resetTableCount < 0
                                 ? "Failed to reset the EMF database. Check the logs."

@@ -3,11 +3,12 @@ package com.oheers.fish.api.config.serializer;
 import com.oheers.fish.api.Logging;
 import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.boss.BarStyle;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
+@NullMarked
 public class BossBarOverlaySerializer implements EMFSerializer<BossBar.Overlay> {
 
     private static final BossBarOverlaySerializer INSTANCE = new BossBarOverlaySerializer();
@@ -16,17 +17,17 @@ public class BossBarOverlaySerializer implements EMFSerializer<BossBar.Overlay> 
 
     private BossBarOverlaySerializer() {}
 
-    public static @NonNull BossBarOverlaySerializer get() {
+    public static BossBarOverlaySerializer get() {
         return INSTANCE;
     }
 
     @Override
-    public @NonNull String serialize(BossBar.@NonNull Overlay element) {
+    public String serialize(BossBar.Overlay element) {
         return element.name();
     }
 
     @Override
-    public BossBar.@NonNull Overlay deserialize(@Nullable String element) {
+    public BossBar.Overlay deserialize(@Nullable String element) {
         if (element == null) {
             return DEFAULT;
         }
