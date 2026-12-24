@@ -21,6 +21,7 @@ The main command (`/emf`) can have custom aliases configured in `MainConfig`.
 | `/emf sellall`    | None                                 | `emf.sellall`                          | Sells all fish in inventory            |
 | `/emf applybaits` | None                                 | `emf.applybaits`                       | Opens bait application GUI             |
 | `/emf journal`    | `[rarity]`                           | `emf.journal`                          | Opens fish collection journal          |
+| `/emf baits`      | `[target]`                           | `emf.baits`                            | Opens the baits menu                   |
 
 
 
