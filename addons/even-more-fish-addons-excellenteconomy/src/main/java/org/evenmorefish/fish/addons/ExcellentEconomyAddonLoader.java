@@ -5,7 +5,6 @@ import com.oheers.fish.api.addons.AddonLoader;
 import com.oheers.fish.api.plugin.EMFPlugin;
 import com.oheers.fish.api.utils.system.JavaSpecVersion;
 import com.oheers.fish.api.utils.system.SystemUtils;
-import com.oheers.fish.economy.ExcellentEconomyType;
 
 import java.io.File;
 

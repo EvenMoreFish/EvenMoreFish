@@ -19,6 +19,7 @@ allprojects {
         maven("https://repo.oraxen.com/releases/")
         maven("https://repo.nexomc.com/releases/")
         maven("https://repo.nightexpressdev.com/releases/")
+        maven("https://repo.phoenixplugins.com/repository/phoenix-plugins/")
         ivy {
             url = uri("https://github.com/sarhatabaot/WatchWolf-Tester/releases/download/")
             patternLayout {

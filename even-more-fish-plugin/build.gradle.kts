@@ -1,5 +1,4 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
 
 plugins {
     `java-library`
@@ -56,6 +55,7 @@ dependencies {
     compileOnly(libs.headdatabase.api)
     compileOnly(libs.playerpoints)
     compileOnly(libs.excellenteconomy)
+    compileOnly(libs.phoenixcurrencies)
 
     implementation(libs.bstats)
     implementation(libs.inventorygui)
@@ -131,6 +131,7 @@ bukkit {
         "Vault",
         "WorldGuard",
         "ExcellentEconomy",
+        "PhoenixCurrencies",
         // VanishChecker dependencies.
         "Essentials",
         "CMI",

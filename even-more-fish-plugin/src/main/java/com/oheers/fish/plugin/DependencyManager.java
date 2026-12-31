@@ -10,6 +10,7 @@ import com.oheers.fish.commands.main.MainCommand;
 import com.oheers.fish.config.MainConfig;
 import com.oheers.fish.database.DatabaseUtil;
 import com.oheers.fish.economy.GriefPreventionEconomyType;
+import com.oheers.fish.economy.PhoenixCurrenciesEconomyType;
 import com.oheers.fish.economy.PlayerPointsEconomyType;
 import com.oheers.fish.economy.VaultEconomyType;
 import com.oheers.fish.events.AuraSkillsFishingEvent;
@@ -53,6 +54,7 @@ public class DependencyManager implements Listener {
     private boolean usingGriefPrevention;
     private boolean usingAuraSkills;
     private boolean usingExcellentEconomy;
+    private boolean usingPhoenixCurrencies;
 
     public DependencyManager(EvenMoreFish plugin) {
         this.plugin = plugin;
@@ -92,10 +94,12 @@ public class DependencyManager implements Listener {
         this.usingPAPI = pm.isPluginEnabled("PlaceholderAPI");
         this.usingAuraSkills = pm.isPluginEnabled("AuraSkills");
         this.usingExcellentEconomy = pm.isPluginEnabled("ExcellentEconomy");
+        this.usingPhoenixCurrencies = pm.isPluginEnabled("PhoenixCurrencies");
 
         loadVaultEconomy();
         loadPlayerPointsEconomy();
         loadGriefPreventionEconomy();
+        loadPhoenixCurrenciesEconomy();
         checkPapi();
 
         // Handle deprecated events.
@@ -142,6 +146,10 @@ public class DependencyManager implements Listener {
         return usingExcellentEconomy;
     }
 
+    public boolean isUsingPhoenixCurrencies() {
+        return usingPhoenixCurrencies;
+    }
+
     public @Nullable HeadDatabaseAPI getHdbapi() {
         return hdbapi;
     }
@@ -169,6 +177,12 @@ public class DependencyManager implements Listener {
     public void loadGriefPreventionEconomy() {
         if (isUsingGriefPrevention()) {
             loadEconomyType(new GriefPreventionEconomyType(), "GriefPrevention");
+        }
+    }
+
+    public void loadPhoenixCurrenciesEconomy() {
+        if (isUsingPhoenixCurrencies()) {
+            loadEconomyType(new PhoenixCurrenciesEconomyType(), "PhoenixCurrencies");
         }
     }
 

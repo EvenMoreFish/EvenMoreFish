@@ -1,4 +1,4 @@
-package com.oheers.fish.economy;
+package org.evenmorefish.fish.addons;
 
 import com.oheers.fish.EvenMoreFish;
 import com.oheers.fish.FishUtils;
